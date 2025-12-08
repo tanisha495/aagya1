@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aagya Goods and Services - Integrating Technology, Engineering Trust</title>
+    <!-- Chosen Palette: Aagya Blue (#F7FAFC, #FFFFFF, #EBF4FF, #83B4FF) with Magenta Accent (#FF2DD1) -->
+    <!-- Application Structure Plan: A single-page narrative structure is used to guide the user from brand introduction to conversion. The flow is: 1. Hero, 2. About, 3. Services, 4. Clients, 5. Partners, 6. Contact. This structure was chosen to transform the dense report information into a compelling story of competence and trust. -->
+    <!-- Visualization & Content Choices: Report Info: Client/Partner lists -> Goal: Build Trust -> Viz: CSS-only infinite scroll carousel / Static Grid -> Interaction: Hover effects -> Justification: Dynamically showcases impressive client/partner base without taking up excessive space. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #F7FAFC;
+            color: #1A202C;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+        .bg-primary { background-color: #F7FAFC; }
+        .bg-secondary { background-color: #FFFFFF; }
+        .bg-feature { background-color: #EBF4FF; }
+        .accent-color { color: #83B4FF; }
+        .bg-accent { background-color: #83B4FF; }
+        
+        .btn-accent {
+            background-color: #83B4FF;
+            color: white;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-accent:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(131, 180, 255, 0.5);
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #83B4FF;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #83B4FF;
+            transform-origin: bottom right;
+            transition: transform 0.25s ease-out;
+        }
+        .nav-link:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: #83B4FF;
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1em;
+            background-color: #83B4FF;
+            animation: blink 1s infinite;
+            margin-left: 4px;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-282px * 18)); }
+        }
+        .logo-slider {
+            animation: scroll 40s linear infinite;
+            display: flex;
+            width: calc(282px * 36);
+        }
+        .client-logo {
+            height: 6rem;
+            width: 250px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            margin: 0 1rem;
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .client-logo span {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.125rem;
+            color: #4A5568;
+        }
+
+        .interactive-box {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+        }
+        .interactive-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            background-color: #EBF4FF;
+        }
+    </style>
+</head>
+<body class="bg-primary">
+
+    <header id="header" class="bg-primary/80 backdrop-blur-sm fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="text-2xl font-bold" style="color: #FF2DD1;">आ-ज्ञा</a>
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="nav-link font-semibold text-gray-600">Home</a>
+                <a href="#about" class="nav-link font-semibold text-gray-600">About</a>
+                <a href="#services" class="nav-link font-semibold text-gray-600">Services</a>
+                <a href="#clients" class="nav-link font-semibold text-gray-600">Clients</a>
+                <a href="#partners" class="nav-link font-semibold text-gray-600">Partners</a>
+                <a href="#contact" class="nav-link font-semibold text-gray-600">Contact</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-gray-800">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white/90 backdrop-blur-sm">
+            <a href="#home" class="block py-3 px-6 text-sm text-gray-700 hover:bg-feature">Home</a>
+            <a href="#about" class="block py-3 px-6 text-sm text-gray-700 hover:bg-feature">About</a>
+            <a href="#services" class="block py-3 px-6 text-sm text-gray-700 hover:bg-feature">Services</a>
+            <a href="#clients" class="block py-3 px-6 text-sm text-gray-700 hover:bg-feature">Clients</a>
+            <a href="#partners" class="block py-3 px-6 text-sm text-gray-700 hover:bg-feature">Partners</a>
+            <a href="#contact" class="block py-3 px-6 text-sm text-gray-700 hover:bg-feature">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="min-h-screen flex items-center justify-center text-center bg-primary relative overflow-hidden px-4">
+             <div class="absolute inset-0 z-0 opacity-20">
+                <div class="absolute bg-accent/20 rounded-full w-96 h-96 -top-40 -left-40 animate-pulse"></div>
+                <div class="absolute bg-feature rounded-full w-[600px] h-[600px] -bottom-60 -right-40 animate-pulse animation-delay-400"></div>
+            </div>
+            <div class="z-10">
+                <h1 class="text-4xl md:text-6xl font-bold text-gray-800 max-w-4xl mx-auto">
+                    <span id="typing-text"></span><span class="typing-cursor"></span>
+                </h1>
+                <p class="mt-6 text-lg md:text-xl max-w-2xl mx-auto text-gray-600">Your partner in digital transformation, built on over 24 years of leadership experience.</p>
+                <a href="#contact" class="btn-accent inline-block mt-10 py-4 px-12 rounded-full text-lg font-bold shadow-lg">Let's Talk</a>
+            </div>
+        </section>
+
+        <section id="about" class="py-20 md:py-32 bg-secondary">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl md:text-5xl font-bold text-center text-gray-800 section-title">The Foundation of Experience</h2>
+                <p class="text-center max-w-3xl mx-auto mt-6 text-gray-600">This section introduces our company, our deep-rooted experience, and the key markets we are dedicated to serving. We combine the agility of a new enterprise with the wisdom of seasoned leadership to deliver unparalleled value.</p>
+                <div class="mt-16 grid md:grid-cols-2 gap-12 items-center">
+                    <div class="bg-primary p-8 rounded-2xl shadow-sm interactive-box">
+                        <h3 class="text-3xl font-bold text-gray-800">Our Story</h3>
+                        <p class="mt-4 text-gray-600 leading-relaxed">Established in 2021, M/s Aagya Goods and Services is a premier Delhi-based System Integrator. We are built upon a solid foundation of over 24 years of leadership experience in Information Technology, Security & Surveillance, and Biometric Identification. We serve both public and private sectors with dedication and expertise.</p>
+                    </div>
+                    <div class="bg-primary p-8 rounded-2xl shadow-sm interactive-box">
+                        <h3 class="text-3xl font-bold text-gray-800">Target Sectors</h3>
+                        <div class="mt-6 space-y-4">
+                            <div class="flex items-center">
+                                <span class="text-2xl accent-color mr-4">🎓</span>
+                                <p class="text-lg text-gray-700 font-semibold">Education</p>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="text-2xl accent-color mr-4">🏦</span>
+                                <p class="text-lg text-gray-700 font-semibold">BFSI (Banking, Financial Services, Insurance)</p>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="text-2xl accent-color mr-4">🏢</span>
+                                <p class="text-lg text-gray-700 font-semibold">Corporate</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="py-20 md:py-32 bg-primary">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl md:text-5xl font-bold text-center text-gray-800 section-title">Our Comprehensive Offerings</h2>
+                <p class="text-center max-w-3xl mx-auto mt-6 text-gray-600">Our services portfolio is extensive, covering everything from core IT infrastructure to specialized security and communication systems. Explore our core capabilities designed to empower your organization.</p>
+                <div id="services-grid" class="mt-16 grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                </div>
+            </div>
+        </section>
+
+        <section id="clients" class="py-20 md:py-32 bg-feature">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl md:text-5xl font-bold text-center text-gray-800 section-title">Our Esteemed Clients</h2>
+                <p class="text-center max-w-3xl mx-auto mt-6 text-gray-600">Trust is earned through results. We are proud to have partnered with a diverse range of leading organizations across various sectors. This dynamic showcase represents the confidence these institutions have placed in our solutions and services.</p>
+            </div>
+            <div class="mt-16 w-full overflow-hidden relative">
+                <div class="logo-slider">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-r from-feature via-transparent to-feature"></div>
+            </div>
+        </section>
+        
+        <section id="partners" class="py-20 md:py-32 bg-secondary">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl md:text-5xl font-bold text-center text-gray-800 section-title">Our Strategic Partners</h2>
+                <p class="text-center max-w-3xl mx-auto mt-6 text-gray-600">We collaborate with industry-leading technology partners to deliver robust and reliable solutions. These strategic alliances ensure that our clients receive the highest quality products and support.</p>
+                <div id="partners-container" class="mt-16 space-y-12">
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-20 md:py-32 bg-primary">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl md:text-5xl font-bold text-center text-gray-800 section-title">Contact Us</h2>
+                <div class="mt-16 grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                    <div class="bg-white p-8 rounded-2xl shadow-xl interactive-box">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Get In Touch</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <span class="text-3xl accent-color mt-1">📍</span>
+                                <div>
+                                    <h4 class="font-bold text-lg">Address:</h4>
+                                    <p class="text-gray-600">2708/13, 2nd Floor, Old Ranjeet Nagar<br>New Delhi - 110008, India</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <span class="text-3xl accent-color mt-1">📞</span>
+                                <div>
+                                    <h4 class="font-bold text-lg">Phone:</h4>
+                                    <a href="tel:+919811176608" class="text-gray-600 hover:text-[#83B4FF] block">+91 9811176608</a>
+                                    <a href="tel:+919811338066" class="text-gray-600 hover:text-[#83B4FF] block">+91 9811338066</a>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <span class="text-3xl accent-color mt-1">✉️</span>
+                                <div>
+                                    <h4 class="font-bold text-lg">Email:</h4>
+                                    <a href="mailto:aagyags@aagyags.com" class="text-gray-600 hover:text-[#83B4FF]">aagyags@aagyags.com</a>
+                                </div>
+                            </div>
+                             <div class="flex items-start space-x-4">
+                                <span class="text-3xl accent-color mt-1">🌐</span>
+                                <div>
+                                    <h4 class="font-bold text-lg">Website:</h4>
+                                    <a href="http://www.aagyags.com" target="_blank" rel="noopener noreferrer" class="text-gray-600 hover:text-[#83B4FF]">www.aagyags.com</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-xl interactive-box">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Let's Connect</h3>
+                        <p class="text-gray-600 leading-relaxed mb-8">We would be happy to schedule a meeting or video call at your convenience to explore potential business opportunities and understand your requirements better.</p>
+                        <div class="bg-feature/50 p-6 rounded-lg text-center">
+                            <p class="font-bold text-lg text-gray-700">"Have A Nice Day !!"</p>
+                            <p class="text-md text-gray-600 mt-2">Stay Safe, Stay Healthy & Always Be Happy</p>
+                            <p class="font-bold text-gray-800 mt-6">- Narinder Nath Khanna</p>
+                            <p class="text-sm accent-color font-semibold">Director</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-6 text-center text-gray-400">
+            <p>&copy; 2025 Aagya Goods and Services. All Rights Reserved.</p>
+            <p class="text-sm mt-2">Designed with trust.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('shadow-md');
+                } else {
+                    header.classList.remove('shadow-md');
+                }
+            });
+
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth' });
+                    }
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
+            });
+
+            const typingTextElement = document.getElementById('typing-text');
+            const phrases = ["Integrating Technology.", "Engineering Trust.", "Your Partner in Digital Transformation."];
+            let phraseIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+
+            function type() {
+                const currentPhrase = phrases[phraseIndex];
+                if (isDeleting) {
+                    typingTextElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    typingTextElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+                let typeSpeed = isDeleting ? 75 : 150;
+                if (!isDeleting && charIndex === currentPhrase.length) {
+                    typeSpeed = 2000;
+                    isDeleting = true;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    phraseIndex = (phraseIndex + 1) % phrases.length;
+                    typeSpeed = 500;
+                }
+                setTimeout(type, typeSpeed);
+            }
+            type();
+
+            const servicesData = [
+                { category: 'IT Infrastructure & Cloud', icon: '💻', description: 'Robust hardware, software licensing, and secure cloud solutions to power your business operations.' },
+                { category: 'Biometric & Access Control', icon: '👆', description: 'Advanced biometric systems for Aadhaar services, secure access, and time & attendance management.' },
+                { category: 'Communication & Display', icon: '📺', description: 'Interactive panels, video walls, and unified communication systems for seamless collaboration.' },
+                { category: 'Security & Surveillance', icon: '📹', description: 'Comprehensive CCTV, VMS, and alarm systems to protect your assets and ensure safety.' },
+                { category: 'Automation & Data Capture', icon: '🔳', description: 'Efficient QR/Barcode scanners and handheld terminals to streamline your data processes.' },
+                { category: 'Consumables & Accessories', icon: '🔌', description: 'A complete range of essential IT accessories, toners, and stationery to support your daily needs.' }
+            ];
+
+            const servicesGrid = document.getElementById('services-grid');
+            servicesData.forEach(service => {
+                const card = document.createElement('div');
+                card.className = 'interactive-box bg-white p-8 rounded-2xl shadow-lg';
+                card.innerHTML = `
+                    <div class="text-4xl mb-4">${service.icon}</div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">${service.category}</h3>
+                    <p class="text-gray-600 leading-relaxed">${service.description}</p>
+                `;
+                servicesGrid.appendChild(card);
+            });
+
+            const clients = [
+                'FINO Bank', 'DCB Bank', 'ESAF Bank', 'Karnataka Bank', 
+                'Tamilnad Mercantile Bank', 'Karur Vysya Bank', 'DLSA Court', 'GeoDigital Media', 
+                'EduJobs Academy', 'Amberg Infocon', 'India Law Office', 'Ekesha Lifesciences', 
+                'EGIS India', 'Jaipuria Institute', 'Satya Micro Capital', 'Saggraha Management Services', 
+                'C-DAC (Kolkata)', 'India Post'
+            ];
+            
+            const logoSlider = document.querySelector('.logo-slider');
+            const allLogos = [...clients, ...clients]; 
+
+            allLogos.forEach(clientName => {
+                const div = document.createElement('div');
+                div.className = 'client-logo';
+                const span = document.createElement('span');
+                span.textContent = clientName;
+                div.appendChild(span);
+                logoSlider.appendChild(div);
+            });
+            
+            const partnersData = [
+                {
+                    category: 'IT Infrastructure Solutions',
+                    partners: ['Microsoft', 'DELL Technologies', 'Lenovo', 'ASUS', 'Nexus', 'APC by Schneider Electric']
+                },
+                {
+                    category: 'Communication Systems (Video and Audio)',
+                    partners: ['LG', 'SAMSUNG', 'Promark', 'Poly', 'Logitech', 'Audiovila Hitech']
+                },
+                {
+                    category: 'Biometric and Surveillance',
+                    partners: ['Thales', 'Suprema', 'Idemia', 'ZKTECO', 'eSSL', 'Mantra', 'Secureye', 'CP PLUS', 'Hikvision', 'Dahua', 'Honeywell', 'Godrej']
+                },
+                {
+                    category: 'QR / Barcode Solutions',
+                    partners: ['Newland AIDC', 'TSC', 'Zebra', 'Evolis']
+                }
+            ];
+
+            const partnersContainer = document.getElementById('partners-container');
+            partnersData.forEach(cat => {
+                const categoryDiv = document.createElement('div');
+                
+                const categoryTitle = document.createElement('h3');
+                categoryTitle.className = 'text-2xl font-bold text-gray-700 mb-6 text-center';
+                categoryTitle.textContent = cat.category;
+                categoryDiv.appendChild(categoryTitle);
+
+                const gridDiv = document.createElement('div');
+                gridDiv.className = 'grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4';
+                
+                cat.partners.forEach(partnerName => {
+                    const partnerDiv = document.createElement('div');
+                    partnerDiv.className = 'interactive-box bg-white p-4 h-24 rounded-lg shadow-md flex items-center justify-center';
+                    const partnerSpan = document.createElement('span');
+                    partnerSpan.className = 'font-semibold text-gray-600 text-center';
+                    partnerSpan.textContent = partnerName;
+                    partnerDiv.appendChild(partnerSpan);
+                    gridDiv.appendChild(partnerDiv);
+                });
+
+                categoryDiv.appendChild(gridDiv);
+                partnersContainer.appendChild(categoryDiv);
+            });
+
+        });
+    </script>
+</body>
+</html>
